@@ -1,0 +1,22 @@
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+# Test different distance metrics
+metrics = ['euclidean', 'manhattan', 'chebyshev']
+accuracies = []
+
+for metric in metrics:
+    knn = KNeighborsClassifier(n_neighbors=5, metric=metric)
+    knn.fit(X_train_scaled, y_train)
+    y_pred = knn.predict(X_test_scaled)
+    acc = accuracy_score(y_test, y_pred)
+    accuracies.append(acc)
+    print(f"Metric: {metric:>10} --> Accuracy: {acc:.4f}")
+
+# Bar plot
+plt.figure(figsize=(6,4))
+sns.barplot(x=metrics, y=accuracies, palette='viridis')
+plt.title('KNN Accuracy with Different Distance Metrics (K=5)')
+plt.ylabel('Accuracy')
+plt.ylim(0.8, 1.0)
+plt.show()
